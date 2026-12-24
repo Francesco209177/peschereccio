@@ -10805,7 +10805,7 @@ const ripinta=()=>{if(modo==='porto')scheda()};
 async function porta(x,z,a,v=0,m){occupato=1;await buio(1);B.p.set(x,B.p.y,z);B.q.setFromAxisAngle(V3(0,1,0),a);B.v.set(Math.sin(a)*v,0,Math.cos(a)*v);B.w.set(0,0,0);B.slam=B.hit=0;B.rud=S.rud=0;B.hd=a;thrS(m??(v?.35:0));const u=U;[u.X,u.Z]=toH(x,z);u.dP=Math.hypot(u.X,u.Z);u.far=Math.max(u.far,u.dP);u.fine=0;u.rie=0;u.onda.on=0;SEA.rw.value.z=0;G.qm=lerp(.055,1,sstep(62,480,u.dP));tempo();scatto(14);await quadri(3);await buio(0);occupato=0}
 const verso_=(x,z)=>Math.atan2(x-B.p.x,z-B.p.z);
 /* al largo, a mani libere: se serve prima salpa. o.nave vuole un peschereccio */
-async function inMare(o={}){if(occupato){dire('Un momento…');return 0}if(G.pause)pausa(false);if(o.nave&&PG.mod===3){dire('Con la barchetta no: prendi un peschereccio dalla scheda Barca','male');return 0}
+async function inMare(o={}){/* fine di una dissolvenza: si aspetta invece di rifiutare */for(let i=0;i<80&&occupato;i++)await new Promise(r=>setTimeout(r,100));if(occupato){dire('Un momento…');return 0}if(G.pause)pausa(false);if(o.nave&&PG.mod===3){dire('Con la barchetta no: prendi un peschereccio dalla scheda Barca','male');return 0}
  if(G.att&&G.att!=='pompa'){dire(G.att==='sub'?'Prima risali in barca':G.att==='kraken'?'Prima liberati del kraken':'Prima posa la canna','male');return 0}
  if(modo!=='uscita'||!U||U.fine>1||o.nuova){if(U?.net.s)U.net.s=0;await salpa(PG.mod===3?0:o.k??Math.min(2,PG.zona),0);if(modo!=='uscita'||!U)return 0;o.via=1}
  if(U.net.s&&!o.rete){dire('Prima tira su la rete','male');return 0}

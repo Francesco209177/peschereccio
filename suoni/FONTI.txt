@@ -210,3 +210,8 @@ orchestra.mp3
   Cymbals (susp_hit_softmall_roll2_cresc.wav), di Samulis. https://freesound.org/s/375519/  CC0 1.0
   Gong (gong_hit_mf.wav), di Samulis. https://freesound.org/s/375533/  CC0 1.0
   Bell Tree (bell_tree_metalscrape1.wav), di Samulis. https://freesound.org/s/375595/  CC0 1.0
+
+Voci (suoni/voci/)
+Battute scritte per questo gioco. Nessuna voce imita una persona riconoscibile.
+  guida, bottega (Berto), moz, cuo, ved, mot, gui, car, gente (i due uomini): create con ElevenLabs, elevenlabs.io, piano gratuito: uso non commerciale con citazione.
+  nos (Tögno), fio (Manena), gente (le due donne): create in locale con Kokoro-82M (Apache 2.0) e Chatterbox Multilingual di Resemble AI (MIT, con filigrana inudibile).

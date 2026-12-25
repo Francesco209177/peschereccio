@@ -8868,7 +8868,7 @@ function camera2(r,w){const c=FON.cam;cF.set(Math.sin(D.yaw)*Math.cos(D.pit),Mat
  else{vista(r);const back=lerp(2.75,1.5,m)*(por?1.25:1),dx=lerp(.62,.68,m)*(por?.55:1),up=lerp(.42,.36,m);D.vs.lerp(D.v,1-Math.exp(-r*5));a4.copy(D.p).addScaledVector(D.vs,-.075); // il perno resta un filo indietro quando si accelera
   a2.set(0,0,0).addScaledVector(cR,dx).addScaledVector(cU,up);{const q=a2.length(),t=FON.tocca(D.p,a2.multiplyScalar(1/q),q+.25),k=t>0?Math.max(.05,t-.25)/q:1;smorza(D.mA,k,k<D.mA.x?20:6,r);a1.copy(a4).addScaledVector(a2,q*D.mA.x)}
   const g=FON.tocca(a1,a2.copy(cF).negate(),back+.35),l=g>0?Math.max(.45,g-.3):back;if(!D.mL.x)D.mL.x=l;smorza(D.mL,l,l<D.mL.x?26:5.5,r);D.camL=D.mL.x;cA.copy(a1).addScaledVector(cF,-D.camL);
-  {const y=Math.max(0,fondoA(cA.x,cA.y,cA.z)+.28-cA.y);smorza(D.mY,y,y>D.mY.x?24:7,r);cA.y+=D.mY.x}cA.y=-.28-.3*Math.log(1+Math.exp(Math.min(40,(-.28-cA.y)/.3))); // sotto il pelo dell'acqua ci arriva piano
+  {const y=Math.max(0,fondoA(cA.x,cA.y,cA.z)+.28-cA.y);smorza(D.mY,y,y>D.mY.x?24:7,r);cA.y+=D.mY.x}{const q=(-.28-cA.y)/.3;cA.y=-.28-.3*(q>30?q:Math.log(1+Math.exp(q)))} // sotto il pelo dell'acqua ci arriva piano
   c.up.copy(SU3).addScaledVector(cR,clamp(D.vs.dot(cR)*.018,-.05,.05));
   if(D.rie){D.rO.copy(c.position).sub(cA);D.rQ.copy(c.quaternion)}c.position.copy(cA);a3.copy(cA).add(camD2);c.lookAt(a3);
   if(D.rie){D.rQ.premultiply(qA2.copy(c.quaternion).invert());D.rT=0;D.rie=0}if(D.rT!==undefined){D.rT+=r;const k=Math.exp(-6*D.rT)*(1+6*D.rT);if(k<.002)D.rT=undefined;else{c.position.addScaledVector(D.rO,k);c.quaternion.multiply(qA2.identity().slerp(D.rQ,k))}}
